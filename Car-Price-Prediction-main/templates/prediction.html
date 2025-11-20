@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <title>Car Price Prediction | Accurate Valuation</title>
+    <link rel="icon" href="https://repository-images.githubusercontent.com/499116129/ebf45738-0201-41d2-a851-84b0b8616d5a" type="image/x-icon">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .prediction-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(103, 58, 183, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .prediction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(103, 58, 183, 0.4);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-predict {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-home {
+            background: #4a5568;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-home:hover {
+            background: #2d3748;
+            transform: translateY(-2px);
+        }
+        
+        .input-group-text {
+            background-color: #edf2f7;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="https://repository-images.githubusercontent.com/499116129/ebf45738-0201-41d2-a851-84b0b8616d5a" alt="Logo" width="30" height="30" class="me-2">
+            <span class="font-weight-bold">CarPriceAI</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="./"><i class="fas fa-home me-1"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="./predict"><i class="fas fa-chart-line me-1"></i> Prediction</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./contact"><i class="fas fa-envelope me-1"></i> Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<section class="py-12">
+    <div class="container px-5 py-8 mx-auto animate__animated animate__fadeIn">
+        <div class="flex flex-col text-center w-full mb-12">
+            <h1 class="sm:text-4xl text-3xl font-bold title-font mb-4 text-gray-800">
+                <span class="border-b-4 border-purple-500 pb-2">Car Price Prediction</span>
+            </h1>
+            <p class="lg:w-2/3 mx-auto leading-relaxed text-gray-600 text-lg">
+                Fill out the form below to get an accurate price prediction for your vehicle
+            </p>
+        </div>
+        
+        <!-- Prediction Result Card -->
+        {% if prediction_text %}
+        <div class="prediction-card text-white p-6 mb-8 animate__animated animate__fadeInUp">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold mb-1">Predicted Price</h2>
+                    <p class="text-sm opacity-80">Based on your vehicle details</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-3xl font-bold bg-white text-purple-700 px-4 py-2 rounded-lg">
+                        ₹ {{prediction_text}} Lakhs
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="form-container p-8 animate__animated animate__fadeIn">
+            <form action='/predict' method='POST'>
+                <div class="row g-4">
+                    <!-- Current Price -->
+                    <div class="col-md-6">
+                        <label for="price" class="form-label">
+                            <i class="fas fa-tag me-2"></i>Current Price (in Lakhs)
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" id="price" name="price" 
+                                   placeholder="e.g. 5.75" min="1" max="20" step="0.01" required>
+                            <span class="input-group-text">Lakhs</span>
+                        </div>
+                        <small class="text-muted">Enter the original purchase price</small>
+                    </div>
+                    
+                    <!-- Kilometers Driven -->
+                    <div class="col-md-6">
+                        <label for="kms" class="form-label">
+                            <i class="fas fa-tachometer-alt me-2"></i>Kilometers Driven
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="kms" name="kms" 
+                                   placeholder="e.g. 45000" min="0" max="300000" required>
+                            <span class="input-group-text">km</span>
+                        </div>
+                        <small class="text-muted">Total distance vehicle has traveled</small>
+                    </div>
+                    
+                    <!-- Fuel Type -->
+                    <div class="col-md-4">
+                        <label for="fuel" class="form-label">
+                            <i class="fas fa-gas-pump me-2"></i>Fuel Type
+                        </label>
+                        <select class="form-select" id="fuel" name="fuel" required>
+                            <option value="" disabled selected>Select fuel type</option>
+                            <option value="cng">CNG</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="petrol">Petrol</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Seller Type -->
+                    <div class="col-md-4">
+                        <label for="sellers" class="form-label">
+                            <i class="fas fa-user-tie me-2"></i>Seller Type
+                        </label>
+                        <select class="form-select" id="sellers" name="seller" required>
+                            <option value="" disabled selected>Select seller type</option>
+                            <option value="Dealer">Dealer</option>
+                            <option value="Indivisual">Individual</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Transmission -->
+                    <div class="col-md-4">
+                        <label for="mode" class="form-label">
+                            <i class="fas fa-cog me-2"></i>Transmission
+                        </label>
+                        <select class="form-select" id="mode" name="mode" required>
+                            <option value="" disabled selected>Select transmission</option>
+                            <option value="auto">Automatic</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Number of Owners -->
+                    <div class="col-md-6">
+                        <label for="own" class="form-label">
+                            <i class="fas fa-users me-2"></i>Number of Owners
+                        </label>
+                        <select class="form-select" id="own" name="own" required>
+                            <option value="" disabled selected>Select number of owners</option>
+                            <option value="0">First Owner</option>
+                            <option value="1">Second Owner</option>
+                            <option value="2">Third Owner</option>
+                            <option value="3+">More than 3 Owners</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Year -->
+                    <div class="col-md-6">
+                        <label for="year" class="form-label">
+                            <i class="fas fa-calendar-alt me-2"></i>Manufacturing Year
+                        </label>
+                        <select class="form-select" id="year" name="year" required>
+                            <option value="" disabled selected>Select manufacturing year</option>
+                            <!-- Options will be added dynamically via JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-between">
+                    <a href="./" class="btn btn-home text-white">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Home
+                    </a>
+                    <button type="submit" class="btn btn-predict text-white">
+                        <i class="fas fa-bolt me-2"></i> Predict Price
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-12 bg-gray-100">
+    <div class="container px-5 mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">How It Works</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Our advanced machine learning model analyzes multiple factors to provide accurate price predictions
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card bg-white p-6 rounded-lg">
+                <div class="feature-icon bg-purple-500">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Data Analysis</h3>
+                <p class="text-gray-600">
+                    We analyze thousands of historical transactions and market trends to provide the most accurate estimates.
+                </p>
+            </div>
+            
+            <div class="feature-card bg-white p-6 rounded-lg">
+                <div class="feature-icon bg-blue-500">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">AI Algorithms</h3>
+                <p class="text-gray-600">
+                    Our machine learning models continuously learn and improve to give you the most reliable price predictions.
+                </p>
+            </div>
+            
+            <div class="feature-card bg-white p-6 rounded-lg">
+                <div class="feature-icon bg-green-500">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Instant Results</h3>
+                <p class="text-gray-600">
+                    Get your price prediction in seconds with our optimized calculation engine.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8">
+    <div class="container px-5 mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <div class="flex items-center">
+                    <img src="https://repository-images.githubusercontent.com/499116129/ebf45738-0201-41d2-a851-84b0b8616d5a" alt="Logo" width="30" height="30" class="me-2">
+                    <span class="font-bold text-lg">CarPriceAI</span>
+                </div>
+                <p class="text-gray-400 mt-2">Accurate car price predictions powered by AI</p>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 CarPriceAI. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="back-to-top" class="fixed bottom-8 right-8 p-3 bg-purple-600 text-white rounded-full shadow-lg hover:bg-purple-700 transition-all opacity-0 invisible">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
+
+<script>
+    // Populate year dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+        var currentYear = new Date().getFullYear();
+        var minYear = 1990;
+        var selectYear = document.getElementById("year");
+        
+        for (var year = currentYear; year >= minYear; year--) {
+            var option = document.createElement("option");
+            option.text = year;
+            option.value = year;
+            selectYear.add(option);
+        }
+        
+        // Back to top button
+        var backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Form validation
+        var form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            var inputs = form.querySelectorAll('input, select');
+            var isValid = true;
+            
+            inputs.forEach(function(input) {
+                if (!input.checkValidity()) {
+                    isValid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                // Scroll to first invalid input
+                var firstInvalid = form.querySelector('.is-invalid');
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid.focus();
+            }
+        });
+    });
+</script>
+</body>
+</html>
